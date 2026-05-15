@@ -9,6 +9,18 @@
   - Thêm lệnh vào `exclude_commands` trong file cấu hình rtk (`~/.config/rtk/config.toml` hoặc tương đương trên OS) để tự động bỏ qua vĩnh viễn.
 - **Thống kê:** Chạy `rtk gain` để xem lượng token đã tiết kiệm được.
 
+## Zalo Integration & Tracking
+
+1. **Self-Message Tracking:**
+   - Luôn bật `selfListen: true` trong cấu hình `Zalo` client để bắt được tin nhắn gửi đi từ các thiết bị khác.
+   - Khi xử lý event `message`, sử dụng `isSelf` để phân loại:
+     - `isSelf: true` -> `direction: OUTBOUND`, `senderType: CS`.
+     - `isSelf: false` -> `direction: INBOUND`, `senderType: CUSTOMER`.
+
+2. **Contact & Conversation Management:**
+   - Nếu nhận tin nhắn từ một `zaloUserId` chưa có trong hệ thống, tự động tạo contact với tên tạm thời là `Unknown Zalo User` (hoặc tra cứu profile từ API nếu có thể).
+   - Ưu tiên gộp danh bạ (Merge) khi có thông tin số điện thoại trùng khớp để tránh nhân bản dữ liệu.
+
 ## Coding Principles
 
 1. **Component Reusability (DRY Principle):**

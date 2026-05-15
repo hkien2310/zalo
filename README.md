@@ -21,10 +21,9 @@ Hệ thống quản lý và tự động hóa chăm sóc khách hàng qua Zalo, 
 - **I18n:** `next-intl` (Hỗ trợ Tiếng Việt & Tiếng Anh).
 
 ## 📦 Cài đặt Local
-
 ### 1. Yêu cầu hệ thống
 - Node.js 20+
-- Docker (để chạy Redis & Postgres nếu cần)
+- Docker & Docker Compose
 - Git
 
 ### 2. Các bước cài đặt
@@ -37,8 +36,12 @@ cd zalo
 # Cài đặt dependencies
 npm install
 
+# Khởi động infrastructure (Redis)
+docker-compose up -d
+
 # Cấu hình môi trường
 cp .env.example .env
+```
 # Chỉnh sửa .env với thông tin DATABASE_URL và REDIS_URL của bạn
 ```
 

@@ -1,0 +1,44 @@
+# .gitignore
+
+# Dependencies
+node_modules/
+.cache/
+
+# Build
+.next/
+out/
+dist/
+build/
+__pycache__/
+
+# AI Tools
+.claude/
+.cursor/
+.gemini/
+.kiro/
+.qoder/
+.opencode.json
+.github/code-review-graph.instruction.md
+.github/copilot-instructions.md
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+*.log
+
+# Memory (private session logs)
+memory/*.md
+!memory/.gitkeep
+
+# Code-Review-Graph (knowledge graph cache — regenerate with code-review-graph build)
+.code-review-graph/
+
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
